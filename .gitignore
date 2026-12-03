@@ -21,3 +21,4 @@ staticfiles/
 data/
 *.log
 identifiants_patients.csv
+.vercel
