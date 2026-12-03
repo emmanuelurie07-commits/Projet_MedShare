@@ -71,7 +71,7 @@ def _contexte_superadmin(user):
 
 
 def _contexte_admin_hopital(user):
-    from establishments.models import Candidature
+    from establishments.models import Candidature, Etablissement, Formule, Abonnement
     from users.models import Personnel
     from urgences.models import JournalAudit
     etab = getattr(user, 'etablissement', None)
@@ -566,15 +566,18 @@ def super_abonnements(request):
             duree = _int(request.POST.get('dureeMois', ''))
             max_util = _int(request.POST.get('nbUtilisateursMax', ''))
             max_dmp = _int(request.POST.get('nbDMPMax', ''))
-            if nom and prix is not None and duree and max_util is not None and max_dmp is not None:
+            # Validation : tous les champs obligatoires doivent être présents
+            # et les valeurs numériques doivent être positives (sauf si nulle).
+            if not nom or prix is None or prix < 0 or duree is None or duree < 0 \
+               or max_util is None or max_util < 0 or max_dmp is None or max_dmp < 0:
+                messages.error(request,
+                    'Champs obligatoires manquants ou invalides pour la formule.')
+            else:
                 Formule.objects.create(
                     nom=nom, description=request.POST.get('description', '').strip(),
                     prix=prix, dureeMois=duree, nbUtilisateursMax=max_util,
                     nbDMPMax=max_dmp)
                 messages.success(request, f'Formule « {nom} » créée.')
-            else:
-                messages.error(request,
-                    'Champs obligatoires manquants ou invalides pour la formule.')
 
         # ── Formules : modification ─────────────────────────────────────
         elif action == 'modifier_formule':
@@ -588,7 +591,8 @@ def super_abonnements(request):
                 duree = _int(request.POST.get('dureeMois', ''))
                 max_util = _int(request.POST.get('nbUtilisateursMax', ''))
                 max_dmp = _int(request.POST.get('nbDMPMax', ''))
-                if prix is None or duree is None or max_util is None or max_dmp is None:
+                if prix is None or duree is None or max_util is None or max_dmp is None \
+                   or prix < 0 or duree < 0 or max_util < 0 or max_dmp < 0:
                     messages.error(request, 'Champs numériques invalides.')
                 else:
                     formule.nom = nom

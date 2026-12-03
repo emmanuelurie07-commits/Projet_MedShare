@@ -55,8 +55,14 @@ def _signer():
 
 
 def _empreinte_mot_de_passe(utilisateur):
-    """Empreinte courte du hachage courant du mot de passe (SHA-256)."""
-    return hashlib.sha256(utilisateur.password.encode('utf-8')).hexdigest()[:12]
+    """Empreinte courte du hachage courant du mot de passe.
+    On hache le champ password COMPLET de Django (algorithme + itérations +
+    sel + digest) puis on en garde un préfixe. Les 12 premiers caractères du
+    champ brut ne conviennent pas : ils valent toujours « pbkdf2_sha256 » et
+    ne changeraient donc jamais lors d'une réinitialisation. Hacher le champ
+    complet fait varier l'empreinte à chaque set_password() (le sel change),
+    ce qui invalide les liens de réinitialisation déjà utilisés."""
+    return hashlib.sha256(utilisateur.password.encode('utf-8')).hexdigest()[:16]
 
 
 def _valeur_jeton(utilisateur):
@@ -86,6 +92,10 @@ def valider_jeton_reset(jeton, max_age=DUREE_VALIDITE_LIEN_RESET):
         return None
     except Utilisateur.DoesNotExist:
         return None
+    # Compare les 12 premiers caractères du champ password de Django.
+    # Si l'utilisateur a changé son mot de passe via set_password(),
+    # le champ password aura une nouvelle valeur et la comparaison
+    # échouera invalider le lien ancien (usage unique attendu).
     if _empreinte_mot_de_passe(utilisateur) != empreinte:
         return None
     return utilisateur

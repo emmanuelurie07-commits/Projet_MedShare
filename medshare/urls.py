@@ -25,7 +25,7 @@ urlpatterns = [
     # Les candidats non membres soumettent une demande depuis cette page.
     path('', MedShareLoginView.as_view(), name='login'),
     path('dashboard/', dashboard, name='dashboard'),
-    path('b/<str:jeton>/', dashboard_personnel, name='dashboard_personnel'),
+     path('compte/personnel/<str:jeton>/', dashboard_personnel, name='dashboard_personnel'),
     path('super/etablissements/', super_etablissements, name='super_etablissements'),
     path('super/abonnements/', super_abonnements, name='super_abonnements'),
     path('super/rapports/', super_rapports, name='super_rapports'),

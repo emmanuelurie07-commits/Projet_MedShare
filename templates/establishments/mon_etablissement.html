@@ -4,62 +4,63 @@
 {% block content %}
 <div class="mx-auto" style="max-width:720px">
 
-<div class="card shadow-sm mb-4">
-<div class="card-header d-flex align-items-center gap-2">
-<span class="material-symbols-outlined text-success">apartment</span>
-<h3 class="fw-bold mb-0">Informations</h3>
-</div>
-<div class="card-body">
-<div class="row g-3 text-sm">
-<div class="col-12 col-sm-6">
-<p class="text-muted small text-uppercase fw-semibold mb-1">Nom</p>
-<p class="fw-medium mb-0">{{ etablissement.nom }}</p>
-</div>
-<div class="col-12 col-sm-6">
-<p class="text-muted small text-uppercase fw-semibold mb-1">Statut</p>
-<p class="mb-0">{% if etablissement.statut == 'ACTIF' %}<span class="badge text-bg-success">Actif</span>{% else %}<span class="badge text-bg-secondary">{{ etablissement.statut }}</span>{% endif %}</p>
-</div>
-<div class="col-12 col-sm-6">
-<p class="text-muted small text-uppercase fw-semibold mb-1">Adresse</p>
-<p class="fw-medium mb-0">{{ etablissement.adresse }}</p>
-</div>
-<div class="col-12 col-sm-6">
-<p class="text-muted small text-uppercase fw-semibold mb-1">Téléphone</p>
-<p class="fw-medium mb-0">{{ etablissement.telephone }}</p>
-</div>
-<div class="col-12 col-sm-6">
-<p class="text-muted small text-uppercase fw-semibold mb-1">Email</p>
-<p class="fw-medium mb-0">{{ etablissement.email }}</p>
-</div>
-</div>
-</div>
-<div class="card-footer bg-body-secondary d-flex gap-2">
-<a href="{% url 'liste_personnel' %}" class="btn btn-primary btn-sm">Voir le personnel</a>
-<a href="{% url 'journal_audit' %}" class="btn btn-outline-secondary btn-sm">Journal d'audit</a>
-</div>
-</div>
+    <div class="card shadow-sm mb-4">
+        <div class="card-header d-flex align-items-center gap-2">
+            <span class="material-symbols-outlined text-success">apartment</span>
+            <h3 class="fw-bold mb-0">Informations</h3>
+        </div>
+        <div class="card-body">
+            <div class="row g-3 text-sm">
+                <div class="col-12 col-sm-6">
+                    <p class="text-muted small text-uppercase fw-semibold mb-1">Nom</p>
+                    <p class="fw-medium mb-0">{{ etablissement.nom }}</p>
+                </div>
+                <div class="col-12 col-sm-6">
+                    <p class="text-muted small text-uppercase fw-semibold mb-1">Statut</p>
+                    <p class="mb-0">{% if etablissement.statut == 'ACTIF' %}<span class="badge text-bg-success">Actif</span>{% else %}<span class="badge text-bg-secondary">{{ etablissement.get_statut_display }}</span>{% endif %}</p>
+                </div>
+                <div class="col-12 col-sm-6">
+                    <p class="text-muted small text-uppercase fw-semibold mb-1">Adresse</p>
+                    <p class="fw-medium mb-0">{{ etablissement.adresse }}</p>
+                </div>
+                <div class="col-12 col-sm-6">
+                    <p class="text-muted small text-uppercase fw-semibold mb-1">Téléphone</p>
+                    <p class="fw-medium mb-0">{{ etablissement.telephone }}</p>
+                </div>
+                <div class="col-12 col-sm-6">
+                    <p class="text-muted small text-uppercase fw-semibold mb-1">Email</p>
+                    <p class="fw-medium mb-0">{{ etablissement.email }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer bg-body-secondary d-flex gap-2">
+            <a href="{% url 'liste_personnel' %}" class="btn btn-primary btn-sm">Voir le personnel</a>
+            <a href="{% url 'journal_audit' %}" class="btn btn-outline-secondary btn-sm">Journal d'audit</a>
+        </div>
+    </div>
 
-<div class="card shadow-sm mb-4">
-<div class="card-header d-flex align-items-center gap-2">
-<span class="material-symbols-outlined">card_membership</span>
-<h3 class="fw-bold mb-0">Abonnement <small class="text-muted fw-normal">(lecture seule)</small></h3>
-</div>
-<div class="card-body">
-{% if abonnement %}
-<div class="vstack gap-3 text-sm">
-<div class="d-flex justify-content-between align-items-center"><span class="text-muted">Formule</span><span class="fw-semibold">{{ abonnement.formule.nom }} — {{ abonnement.formule.prix }} FCFA / {{ abonnement.formule.dureeMois }} mois</span></div>
-<div class="d-flex justify-content-between align-items-center"><span class="text-muted">Période</span><span class="fw-medium">{{ abonnement.dateDebut }} → {{ abonnement.dateFin }}</span></div>
-<div class="d-flex justify-content-between align-items-center"><span class="text-muted">Statut</span>
-{% if abonnement.statut == 'ACTIF' %}<span class="badge text-bg-success">Actif</span>
-{% else %}<span class="badge text-bg-danger">{{ abonnement.get_statut_display }}</span>{% endif %}
-</div>
-</div>
-<p class="text-muted small mt-3 mb-0">Les modifications d'abonnement sont gérées par la plateforme MedShare.</p>
-{% else %}
-<p class="text-muted small mb-1">Aucun abonnement actif.</p>
-<p class="text-muted small mb-0">Contactez la plateforme MedShare pour souscrire à une formule.</p>
-{% endif %}
-</div>
-</div>
+    <div class="card shadow-sm mb-4">
+        <div class="card-header d-flex align-items-center gap-2">
+            <span class="material-symbols-outlined">card_membership</span>
+            <h3 class="fw-bold mb-0">Abonnement</h3>
+            <small class="text-muted fw-normal">(Lecture seule)</small>
+        </div>
+        <div class="card-body">
+            {% if abonnement %}
+            <div class="vstack gap-3 text-sm">
+                <div class="d-flex justify-content-between align-items-center"><span class="text-muted">Formule</span><span class="fw-semibold">{{ abonnement.formule.nom }} — {{ abonnement.formule.prix }} FCFA / {{ abonnement.formule.dureeMois }} mois</span></div>
+                <div class="d-flex justify-content-between align-items-center"><span class="text-muted">Période</span><span class="fw-medium">{{ abonnement.dateDebut }} → {{ abonnement.dateFin }}</span></div>
+                <div class="d-flex justify-content-between align-items-center"><span class="text-muted">Statut</span>
+                {% if abonnement.statut == 'ACTIF' %}<span class="badge text-bg-success">Actif</span>
+                {% else %}<span class="badge text-bg-danger">{{ abonnement.get_statut_display }}</span>{% endif %}
+                </div>
+            </div>
+            <p class="text-muted small mt-3 mb-0">Votre formule actuelle prend en charge le nombre d'utilisateurs et de DMP définis.</p>
+            {% else %}
+            <p class="text-muted small mb-1">Aucun abonnement actif.</p>
+            <p class="text-muted small mb-0">Contactez la plateforme MedShare pour souscrire à une formule.</p>
+            {% endif %}
+        </div>
+    </div>
 </div>
 {% endblock %}

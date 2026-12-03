@@ -162,19 +162,24 @@ class AccesDMP(models.Model):
                                      'dernierEnvoiNotification'])
         return ok
 
-    def _journal(self, action, utilisateur):
-        try:
-            from urgences.models import JournalAudit
-            JournalAudit.objects.create(
-                action=action,
-                description=f'{self.get_statut_display()} : accès DMP du patient '
-                            f'{self.patient.numeroPatient} par {self.etablissement.nom}',
-                utilisateur=utilisateur,
-                etablissement=self.etablissement,
-                patient=self.patient,
-            )
-        except Exception:
-            pass
+def _journal(self, action, utilisateur):
+    from urgences.models import JournalAudit
+    try:
+        JournalAudit.objects.create(
+            action=action,
+            description=f'{self.get_statut_display()} : accès DMP du patient '
+                        f'{self.patient.numeroPatient} par {self.etablissement.nom}',
+            utilisateur=utilisateur,
+            etablissement=self.etablissement,
+            patient=self.patient,
+        )
+    except Exception as exc:
+        import logging
+        logger = logging.getLogger('medshare.dmp')
+        logger.warning(
+            'Échec création journal DMP Acces — action: %s — erreur: %s',
+            action, exc,
+        )
 
 
 # ──────────────────────────────────────────────

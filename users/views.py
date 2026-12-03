@@ -319,8 +319,12 @@ def mon_profil(request):
                     etablissement=getattr(user, 'etablissement', None),
                     utilisateur=user,
                     description='Champ(s) modifié(s) : ' + ', '.join(champs_modifies))
-            except Exception:
-                pass
+            except Exception as exc:
+                import logging
+                logger = logging.getLogger('medshare.users')
+                logger.warning(
+                    'Échec création journal MODIFICATION_PROFIL — erreur: %s', exc,
+                )
             messages.success(request, 'Votre profil a bien été mis à jour.')
         else:
             messages.info(request, 'Aucune modification à enregistrer.')

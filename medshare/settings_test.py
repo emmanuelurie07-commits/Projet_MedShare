@@ -20,6 +20,25 @@ DATABASES = {
 # Résout les différences SQLite/Supabase (aucun impact fonctionnel).
 DATABASES['default']['TEST'] = {'NAME': ':memory:'}
 
-# Les tests ne doivent rien envoyer : backend console.
-if 'EMAIL_BACKEND' in globals():
-    EMAIL_BACKEND = 'django.core.mail.backends.locmem.EmailBackend'
+# Les tests ne doivent rien envoyer : boîte mémoire.
+EMAIL_BACKEND = 'django.core.mail.backends.locmem.EmailBackend'
+
+# Le .env de production a DEBUG=False : le bloc de sécurité de settings.py a
+# alors activé la redirection HTTPS (301) et les cookies « Secure », que le
+# client de test (HTTP) ne peut pas suivre. On neutralise ces réglages pour
+# que la suite teste la logique applicative, pas le durcissement HTTPS.
+DEBUG = True
+SECURE_SSL_REDIRECT = False
+SECURE_HSTS_SECONDS = 0
+SESSION_COOKIE_SECURE = False
+CSRF_COOKIE_SECURE = False
+
+# STORAGES a été calculé au chargement de settings.py avec DEBUG=False
+# (=> CompressedManifestStaticFilesStorage, qui exige un manifeste issu de
+# collectstatic). En test, on sert les fichiers statiques sans manifeste.
+STORAGES = {
+    'default': STORAGES['default'],
+    'staticfiles': {
+        'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage',
+    },
+}

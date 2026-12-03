@@ -1,5 +1,5 @@
 {% extends 'core/base_dynamic.html' %}
-{% block title %}DMP — Tableau de bord inter-établissements{% if etablissement %} — {{ etablissement.nom }}{% endif %}{% endblock %}
+{% block title %}DMP — Tableau de bord{% endblock %}
 {% block page_title %}DMP{% endblock %}
 {% block content %}
 <div class="ms-hero d-flex align-items-center gap-3 mb-4">
@@ -12,7 +12,7 @@
 
 <div class="ms-page-header d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
     <div>
-        <h1 class="h4 fw-bold mb-1">Tableau de bord inter-établissements{% if etablissement %} <span class="text-muted">— {{ etablissement.nom }}</span>{% endif %}</h1>
+        <h1 class="h4 fw-bold mb-1">Tableau de bord inter-établissements</h1>
         <p class="text-muted mb-0">Vue transversale des dossiers médicaux partagés.</p>
     </div>
 </div>
@@ -41,7 +41,6 @@
                 </div>
                 <p class="fs-2 fw-bold mb-1">{{ total_patients }}</p>
                 <p class="text-muted small mb-0">Patients enregistrés</p>
-                <p class="text-warning small mt-2 mb-0">Sans photo : {{ patients_sans_photo }}</p>
             </div>
         </div>
     </div>
